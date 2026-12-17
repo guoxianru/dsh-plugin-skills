@@ -1,0 +1,55 @@
+{
+  "name": "dsh-plugin-skills",
+  "version": "1.1.0",
+  "private": false,
+  "description": "Scan local DSH skills and install skills from GitHub repositories from a left-sidebar panel.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guoxianru/dsh-plugin-skills.git"
+  },
+  "homepage": "https://github.com/guoxianru/dsh-plugin-skills#readme",
+  "bugs": {
+    "url": "https://github.com/guoxianru/dsh-plugin-skills/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check src/frontmatter.js && node --check src/scan.js && node --check src/zip.js && node --check src/github.js && node --check src/proxy.js",
+    "smoke:github": "node test/install-smoke.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": "^24.22.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

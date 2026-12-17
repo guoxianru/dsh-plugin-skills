@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill manager",
+    "description": "Scan local skills and install SKILL.md skills from GitHub repositories from a left-sidebar panel. Open “Skill manager” in the sidebar to browse skills; under “Install from GitHub”, paste a repository address to copy every discovered skill folder into <DSH_HOME>/skills. GitHub downloads use the system proxy by default, with custom proxy and direct options under “More options”. Skills are written only under the user skills directory."
+  }
+}

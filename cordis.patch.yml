@@ -1,0 +1,5 @@
+# dsh-plugin-skills：左侧栏「技能管理」面板
+- insert:
+    - id: dsh-plugin-skills
+      name: dsh-plugin-skills
+      config: {}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dsh-plugin-skills-top" x1="8" y1="8" x2="29" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5ea8ef"/>
+      <stop offset="1" stop-color="#2f6fd0"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 5.8 29.4 11.6 18 17.4 6.6 11.6Z" fill="url(#dsh-plugin-skills-top)" stroke="url(#dsh-plugin-skills-top)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M7.2 18.1 18 23.5 28.8 18.1" stroke="#4a8cd8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.2 24 18 29.4 28.8 24" stroke="#4a8cd8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 8.9 19 11.1 21.2 12.1 19 13.1 18 15.3 17 13.1 14.8 12.1 17 11.1Z" fill="#fff"/>
+</svg>
