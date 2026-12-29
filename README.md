@@ -30,7 +30,7 @@ A left-sidebar **Skill manager** panel for DeepSeek Harness: scan local skill fo
 
 在 DSH 的 **插件 → 添加插件** 里选择本目录即可；或使用插件管理器安装该目录（bundle 名 `dsh-plugin-skills`）。安装后会在左侧栏出现「技能管理」入口，点击打开主面板。
 
-要求：DSH `^0.3.0-rc.4`；Host 与 Client 都不需要 `npm install`（没有第三方运行时依赖）。
+要求：DSH `^0.4.0-rc.1`（v1.2.0 起适配 DSH 0.4.0-rc.1；仍在 DSH 0.3.x 的用户请使用 `v1.1.0` 标签）；Host 与 Client 都不需要 `npm install`（没有第三方运行时依赖）。
 
 ## 使用
 
