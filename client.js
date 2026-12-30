@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@gilmty/dsh-plugin-skills',
+  id: '@guoxianru/dsh-plugin-skills',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -1726,7 +1726,7 @@ html[data-platform='darwin'] .dps-page {
     }
 
     return {
-      name: '@gilmty/dsh-plugin-skills',
+      name: '@guoxianru/dsh-plugin-skills',
       inject: ['slots', 'locale'],
       apply,
     }

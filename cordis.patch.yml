@@ -1,5 +1,5 @@
-# @gilmty/dsh-plugin-skills：左侧栏「技能管理」面板
+# @guoxianru/dsh-plugin-skills：左侧栏「技能管理」面板
 - insert:
     - id: dsh-plugin-skills
-      name: '@gilmty/dsh-plugin-skills'
+      name: '@guoxianru/dsh-plugin-skills'
       config: {}

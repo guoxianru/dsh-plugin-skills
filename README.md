@@ -4,7 +4,7 @@
 
 A left-sidebar **Skill manager** panel for DeepSeek Harness: scan local skill folders and install skills from GitHub repositories into the user skills directory.
 
-npm 包名：`@gilmty/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugin-skills](https://github.com/guoxianru/dsh-plugin-skills)
+npm 包名：`@guoxianru/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugin-skills](https://github.com/guoxianru/dsh-plugin-skills)
 
 ## 功能
 
@@ -31,7 +31,7 @@ npm 包名：`@gilmty/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugi
 在 DSH 的 **插件 → 添加插件** 中输入包名：
 
 ```text
-@gilmty/dsh-plugin-skills
+@guoxianru/dsh-plugin-skills
 ```
 
 或使用插件管理器的 `install_bundle` 安装该包。从 npm 注册表安装后，DSH 插件详情页会出现「版本信息」：
@@ -41,7 +41,7 @@ npm 包名：`@gilmty/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugi
 
 ### 从本地或 GitHub 安装
 
-- **本地目录**：在 DSH 的 **插件 → 添加插件** 里选择本仓库目录（或使用插件管理器安装该路径，bundle 名 `@gilmty/dsh-plugin-skills`）。
+- **本地目录**：在 DSH 的 **插件 → 添加插件** 里选择本仓库目录（或使用插件管理器安装该路径，bundle 名 `@guoxianru/dsh-plugin-skills`）。
 - **GitHub**：地址填 `https://github.com/guoxianru/dsh-plugin-skills`。Git 安装不显示 npm 版本更新，需要卸载后重新安装最新提交。
 
 安装后会在左侧栏出现「技能管理」入口，点击打开主面板。
@@ -65,7 +65,7 @@ npm 包名：`@gilmty/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugi
 
 ```yaml
 - id: dsh-plugin-skills
-  name: '@gilmty/dsh-plugin-skills'
+  name: '@guoxianru/dsh-plugin-skills'
   config:
     # 不写时：$DSH_HOME，再退回 ~/.dsh
     dshHome: 'D:\\path\\to\\.dsh'
@@ -125,7 +125,7 @@ HTTP API（同源，需已通过 WebServer 认证）：
 
 3. 已安装旧版本的用户在 DSH **插件** 页面等待自动检查（或点刷新）后，点击「更新」即可升级。
 
-> 说明：包名使用当前 npm 账号作用域 `@gilmty`（`@guoxianru` 仅在 GitHub 上使用，npm 上不存在该 org）。如果以后迁移到其它包名，需要同步修改 `package.json` 的 `name`、`client.js` 的 `__ModuleLoader__.load` 的 `id` 以及 `cordis.patch.yml` 的 `name`。
+> 说明：包名使用 npm org 作用域 `@guoxianru/dsh-plugin-skills`（与 GitHub 仓库同名）。如果以后迁移到其它包名，需要同步修改 `package.json` 的 `name`、`client.js` 的 `__ModuleLoader__.load` 的 `id` 以及 `cordis.patch.yml` 的 `name`。
 
 ## License
 

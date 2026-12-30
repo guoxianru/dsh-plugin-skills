@@ -27,7 +27,7 @@ import {
 } from './src/sources.js'
 
 /** Cordis 插件名。 */
-export const name = '@gilmty/dsh-plugin-skills'
+export const name = '@guoxianru/dsh-plugin-skills'
 
 /** HTTP 路由前缀（绝对路径，无尾斜杠）。 */
 export const ROUTE_PREFIX = '/dsh-plugin-skills'
