@@ -4,6 +4,8 @@
 
 A left-sidebar **Skill manager** panel for DeepSeek Harness: scan local skill folders and install skills from GitHub repositories into the user skills directory.
 
+npm 包名：`@gilmty/dsh-plugin-skills` ｜ 源码仓库：[guoxianru/dsh-plugin-skills](https://github.com/guoxianru/dsh-plugin-skills)
+
 ## 功能
 
 - **本地技能扫描**：读取每个扫描根目录的直属技能并显示名称、描述、来源与路径。
@@ -24,13 +26,27 @@ A left-sidebar **Skill manager** panel for DeepSeek Harness: scan local skill fo
 
 ## 安装
 
-```powershell
-# 在本仓库目录（package.json 所在目录）执行
+### 从 npm 安装（推荐）
+
+在 DSH 的 **插件 → 添加插件** 中输入包名：
+
+```text
+@gilmty/dsh-plugin-skills
 ```
 
-在 DSH 的 **插件 → 添加插件** 里选择本目录即可；或使用插件管理器安装该目录（bundle 名 `dsh-plugin-skills`）。安装后会在左侧栏出现「技能管理」入口，点击打开主面板。
+或使用插件管理器的 `install_bundle` 安装该包。从 npm 注册表安装后，DSH 插件详情页会出现「版本信息」：
 
-要求：DSH `^0.4.0-rc.1`（v1.2.0 起适配 DSH 0.4.0-rc.1；仍在 DSH 0.3.x 的用户请使用 `v1.1.0` 标签）；Host 与 Client 都不需要 `npm install`（没有第三方运行时依赖）。
+- 自动检查 npm 上的新版本，列表出现更新标记，详情页显示「可更新到 x.y.z」；
+- 点击 **更新** 并在确认框中确认，即可原地升级（无需手动卸载重装）。
+
+### 从本地或 GitHub 安装
+
+- **本地目录**：在 DSH 的 **插件 → 添加插件** 里选择本仓库目录（或使用插件管理器安装该路径，bundle 名 `@gilmty/dsh-plugin-skills`）。
+- **GitHub**：地址填 `https://github.com/guoxianru/dsh-plugin-skills`。Git 安装不显示 npm 版本更新，需要卸载后重新安装最新提交。
+
+安装后会在左侧栏出现「技能管理」入口，点击打开主面板。
+
+要求：DSH `^0.4.0-rc.1`（v1.2.0 起适配 DSH 0.4.x；仍在 DSH 0.3.x 的用户请使用 `v1.1.0` 标签）；Host 与 Client 都不需要安装额外依赖（没有第三方运行时依赖）。
 
 ## 使用
 
@@ -49,7 +65,7 @@ A left-sidebar **Skill manager** panel for DeepSeek Harness: scan local skill fo
 
 ```yaml
 - id: dsh-plugin-skills
-  name: dsh-plugin-skills
+  name: '@gilmty/dsh-plugin-skills'
   config:
     # 不写时：$DSH_HOME，再退回 ~/.dsh
     dshHome: 'D:\\path\\to\\.dsh'
@@ -97,6 +113,19 @@ HTTP API（同源，需已通过 WebServer 认证）：
 - `POST /dsh-plugin-skills/api/install`，JSON 请求体：`{ url, ref?, subdir?, overwrite?, proxy?: { mode: 'system'|'custom'|'direct', url? } }`
 - `POST /dsh-plugin-skills/api/sources/update`，`{ id, proxy? }` —— 返回 `{ source, changes: { updated, added, unchanged }, missing, skipped, transport }`
 - `POST /dsh-plugin-skills/api/sources/remove`，`{ id }` —— 只删来源记录，返回 `{ removed }`
+
+## 发布新版本
+
+1. 修改 `package.json` 的 `version`（例如 `1.3.1`）并提交、推送到 GitHub（`vX.Y.Z` 标签可选）。
+2. 在已登录 npm 的环境执行：
+
+   ```powershell
+   npm.cmd publish --access public
+   ```
+
+3. 已安装旧版本的用户在 DSH **插件** 页面等待自动检查（或点刷新）后，点击「更新」即可升级。
+
+> 说明：包名使用当前 npm 账号作用域 `@gilmty`（`@guoxianru` 仅在 GitHub 上使用，npm 上不存在该 org）。如果以后迁移到其它包名，需要同步修改 `package.json` 的 `name`、`client.js` 的 `__ModuleLoader__.load` 的 `id` 以及 `cordis.patch.yml` 的 `name`。
 
 ## License
 

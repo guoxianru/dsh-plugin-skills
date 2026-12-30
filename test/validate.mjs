@@ -30,6 +30,12 @@ const requires = [...client.matchAll(/require\(['"]([^'"]+)['"]/g)].map((match) 
 console.log('client requires:', JSON.stringify(requires))
 if (requires.some((name) => name !== 'react')) console.log('UNEXPECTED client dependency')
 
+const moduleId = /window\.__ModuleLoader__\.load\(\{\s*id:\s*'([^']+)'/.exec(client)?.[1]
+console.log('client module id:', moduleId, moduleId === pkg.name ? '(matches package name)' : '(MISMATCH!)')
+const patchText = fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
+console.log('patch name matches package:', patchText.includes(`name: '${pkg.name}'`))
+console.log('patch row id kept:', patchText.includes('id: dsh-plugin-skills'))
+
 // 字典键对齐
 const zhKeys = [...client.matchAll(/^      '([^']+)':/gm)].map((match) => match[1])
 const enStart = client.indexOf('const en = {')
